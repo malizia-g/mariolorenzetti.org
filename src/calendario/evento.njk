@@ -13,6 +13,7 @@ eleventyComputed:
   seoTitle: "{{ ev.seoTitle }} | Mario Lorenzetti"
   description: "{{ ev.type }} con Mario Lorenzetti a {{ ev.city }}{% if ev.venue %} ({{ ev.venue }}){% endif %}, {{ ev.dateLabel }}. {{ ev.description }}"
   updated: "{{ ev.start }}"
+  noindex: "{% if ev.thin %}true{% endif %}"
 ---
 {%- set isPast = ev.end < build.today -%}
 {%- set country = "FR" if "Francia" in ev.city else ("DE" if "Germania" in ev.city else ("CH" if "Svizzera" in ev.city else "IT")) -%}

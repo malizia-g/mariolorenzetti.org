@@ -140,6 +140,15 @@ export default async function () {
     const group = pastByYear.find((g) => g.year === e.year);
     group ? group.events.push(e) : pastByYear.push({ year: e.year, events: [e] });
   }
+  // Vecchi eventi con una sola riga di testo: visitabili dal calendario, ma fuori da Google e dalla sitemap.
+  for (const e of past) e.thin = e.description.length < 60;
+  // Riepilogo per la sezione "Iniziative passate": numero arrotondato alla decina e paesi (da "Città (Paese)").
+  const abroad = ["Francia", "Svizzera", "Germania", "Spagna"].filter((c) => past.some((e) => e.city.includes(c)));
+  const history = {
+    since: past.at(-1)?.year,
+    count: Math.floor((past.length - 1) / 10) * 10,
+    countries: new Intl.ListFormat("it").format(["Italia", ...abroad]),
+  };
   console.log(`[events] ${all.length} eventi (${upcoming.length} futuri) da ${URL ? "Google Sheet" : "data/eventi.csv"}`);
-  return { all, upcoming, past, pastByYear };
+  return { all, upcoming, past, pastByYear, history };
 }

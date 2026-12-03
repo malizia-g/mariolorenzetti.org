@@ -26,16 +26,26 @@ layout: layouts/base.njk
 <section class="border-t border-ink/15 bg-cream/60" aria-labelledby="passate">
   <div class="mx-auto max-w-5xl px-4 py-16 sm:px-6">
     <h2 id="passate" class="text-4xl">Iniziative passate</h2>
-    {%- for group in events.pastByYear %}
-    <div class="mt-10 grid gap-2 md:grid-cols-[8rem_1fr]">
-      <h3 class="font-display text-3xl text-ochre">{{ group.year }}</h3>
-      <ul class="divide-y divide-ink/10 border-y border-ink/10">
-        {%- for ev in group.events %}
-        <li><a href="{{ ev.url }}" class="group flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6"><time class="smallcaps w-48 shrink-0 text-umber" datetime="{{ ev.start }}">{{ ev.dateLabel }}</time><span class="group-hover:text-sienna">{{ ev.title }}{% if ev.venue %} <span class="text-ink-soft italic">· {{ ev.venue }}</span>{% endif %}</span></a></li>
-        {%- endfor %}
-      </ul>
+    {%- if events.history.count >= 20 %}
+    <p class="mt-4 max-w-3xl text-xl text-ink-soft">Dal {{ events.history.since }} a oggi, oltre {{ events.history.count }} seminari, ritiri e conferenze con Mario Lorenzetti in {{ events.history.countries }}.</p>
+    {%- endif %}
+    {#- Tutte le date sono nell'HTML (Google le legge anche chiuse): aperti solo gli ultimi tre anni. #}
+    <div class="mt-10 border-t border-ink/15">
+      {%- for group in events.pastByYear %}
+      <details class="group/year border-b border-ink/15"{% if loop.index <= 3 %} open{% endif %}>
+        <summary class="flex cursor-pointer list-none items-baseline gap-4 py-4 hover:text-sienna [&::-webkit-details-marker]:hidden">
+          <h3 class="font-display text-3xl text-ochre">{{ group.year }}</h3>
+          <span class="text-ink-soft italic">{{ group.events.length }} {{ "data" if group.events.length == 1 else "date" }}</span>
+          <span class="ml-auto text-2xl leading-none text-umber transition-transform group-open/year:rotate-45" aria-hidden="true">+</span>
+        </summary>
+        <ul class="divide-y divide-ink/10 border-t border-ink/10 pb-4 md:ml-32">
+          {%- for ev in group.events %}
+          <li><a href="{{ ev.url }}" class="group flex flex-col gap-1 py-3 sm:flex-row sm:items-baseline sm:gap-6"><time class="smallcaps w-48 shrink-0 text-umber" datetime="{{ ev.start }}">{{ ev.dateLabel }}</time><span class="group-hover:text-sienna">{{ ev.title }}{% if ev.venue %} <span class="text-ink-soft italic">· {{ ev.venue }}</span>{% endif %}</span></a></li>
+          {%- endfor %}
+        </ul>
+      </details>
+      {%- endfor %}
     </div>
-    {%- endfor %}
   </div>
 </section>
 {%- endif %}
