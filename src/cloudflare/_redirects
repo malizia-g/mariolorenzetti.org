@@ -26,6 +26,9 @@
 /feed /feed/index.xml 200
 /fr/feed/* /feed/ 301
 /comments/feed/* /feed/ 301
+# Feed dei commenti di WordPress per ogni pagina o articolo
+/:slug/feed/ /:slug/ 301
+/:slug/feed /:slug/ 301
 /wp-sitemap.xml /sitemap.xml 301
 /sitemap_index.xml /sitemap.xml 301
 /sitemap-home.xml /sitemap.xml 301
